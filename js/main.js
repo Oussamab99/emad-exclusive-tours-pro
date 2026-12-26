@@ -177,8 +177,8 @@
     },
     {
       k: ["agafay", "quad", "camel", "desert dinner"],
-      a: "Agafay Desert Adventure: quad biking, a camel ride at sunset and a traditional Moroccan dinner — with private transport from Marrakech included. Around $54 (50 EUR) per person.",
-      wa: "I'm interested in the Agafay Desert Adventure package (~$54 / 50 EUR per person). Is it available?"
+      a: "Agafay Desert Adventure: quad biking, a camel ride at sunset and a traditional Moroccan dinner — with private transport from Marrakech included. Message us on WhatsApp for current prices and availability.",
+      wa: "I'm interested in the Agafay Desert Adventure package. Is it available?"
     },
     {
       k: ["sahara", "merzouga", "dune", "desert camp", "desert trip", "stargaz"],
@@ -197,7 +197,7 @@
     },
     {
       k: ["price", "cost", "how much", "tarif", "prix", "budget", "expensive", "cheap", "fee"],
-      a: "Prices depend on the trip: the Agafay package is about $54 per person, transfers are fixed per route and multi-day tours are quoted by group size. Tell me your plan and we'll send an exact price on WhatsApp.",
+      a: "Prices depend on the trip: transfers are fixed per route and packages are quoted by group size and season. Tell me your plan and we'll send an exact price on WhatsApp.",
       wa: "Could you send me a price quote for my trip?"
     },
     {
@@ -268,7 +268,7 @@
     }
   ];
 
-  var DEFAULT_CHIPS = ["Agafay Desert price", "Sahara trips", "Airport transfer", "Prices", "Plan a custom tour"];
+  var DEFAULT_CHIPS = ["Agafay Desert", "Sahara trips", "Airport transfer", "Prices", "Plan a custom tour"];
   var FALLBACKS = [
     "I'm not sure about that one — but the team knows every trip in detail and answers within minutes on WhatsApp.",
     "I couldn't find that in my notes. The fastest answer comes straight from Emad on WhatsApp — day or night."
@@ -294,6 +294,11 @@
     var syncViewport = function () {
       var vvH = Math.round(vv.height);
       var kb = Math.max(0, window.innerHeight - (vvH + Math.round(vv.offsetTop)));
+      // iOS can pan *and* shrink the visual viewport at the same time while the
+      // user drags, which over-counts the keyboard height and lifts the chat
+      // panel far above the keyboard, detaching its input row over page content.
+      // No phone keyboard is taller than ~45% of the screen, so clamp the lift.
+      kb = Math.min(kb, Math.round(window.innerHeight * 0.45));
       document.documentElement.style.setProperty("--vvh", vvH + "px");
       document.body.classList.toggle("kb-open", kb > 60);
       if (panel) panel.style.bottom = kb > 0 ? (kb + 10) + "px" : "";

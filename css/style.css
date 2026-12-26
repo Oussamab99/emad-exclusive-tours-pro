@@ -260,13 +260,16 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
 .about-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 70px; align-items: center; }
 .about-visual { position: relative; }
 .about-img-main {
-  width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover;
-  /* bias the crop slightly upward so faces + waterfall stay in frame */
-  object-position: 50% 42%;
+  /* height:auto is required: the img's height attribute would otherwise act as a
+     presentational hint and defeat aspect-ratio (the "too tall on phones" bug) */
+  width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-fit: cover;
+  /* anchor the crop to the bottom: both figures (heads ~43%, shoes ~99% of
+     frame) stay fully visible, only sky and the waterfall crown are trimmed */
+  object-position: 50% 100%;
   border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
 }
 .about-img-second {
-  position: absolute; right: -26px; bottom: -30px; width: 52%; aspect-ratio: 4 / 3.4;
+  position: absolute; right: -26px; bottom: -30px; width: 38%; aspect-ratio: 4 / 3.4;
   object-fit: cover; border-radius: 18px; border: 6px solid var(--paper);
   box-shadow: var(--shadow-lg);
 }
@@ -700,6 +703,15 @@ body.kb-open .chat-backtop { opacity: 0; visibility: hidden; }
   .hero-stats { gap: 22px; }
   .hero-chip { position: static; margin-top: 16px; max-width: none; }
   .hero-img-second { display: none; }
+  /* keep the About photo from dominating a phone screen: a shorter 4/3.4 box.
+     Bottom-anchored cover crop keeps both figures fully in frame (heads ~43%,
+     shoes ~99%), only the sky and waterfall crown above them are trimmed. */
+  .about-img-main { aspect-ratio: 4 / 3.4; }
+  /* with the shorter crop the badge would sit right on the two faces — tuck a
+     compact version into the top-right corner over the waterfall instead */
+  .about-badge { top: 14px; left: auto; right: -8px; padding: 10px 16px; }
+  .about-badge b { font-size: 18px; }
+  .about-badge small { font-size: 9px; letter-spacing: 0.14em; }
   .footer-grid { grid-template-columns: 1fr; gap: 34px; }
   .header-cta .btn { display: none; }
   .cta-actions .btn { width: 100%; }
