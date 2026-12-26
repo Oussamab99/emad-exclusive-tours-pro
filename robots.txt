@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oussamab99.github.io/emad-exclusive-tours-pro/sitemap.xml
