@@ -284,6 +284,26 @@
   var greeted = false;
   var fallbackCount = 0;
 
+  // --- Mobile keyboard: anchor floating UI to the *visual* viewport ---
+  // iOS does not resize the layout viewport when the on-screen keyboard opens;
+  // it only pans the visual viewport, so fixed panels drift behind the keyboard.
+  // We expose the visible height as --vvh (used by the chat panel), lift the
+  // panel just above the keyboard, and flag the state with body.kb-open.
+  if (window.visualViewport) {
+    var vv = window.visualViewport;
+    var syncViewport = function () {
+      var vvH = Math.round(vv.height);
+      var kb = Math.max(0, window.innerHeight - (vvH + Math.round(vv.offsetTop)));
+      document.documentElement.style.setProperty("--vvh", vvH + "px");
+      document.body.classList.toggle("kb-open", kb > 60);
+      if (panel) panel.style.bottom = kb > 0 ? (kb + 10) + "px" : "";
+    };
+    vv.addEventListener("resize", syncViewport);
+    vv.addEventListener("scroll", syncViewport);
+    window.addEventListener("orientationchange", syncViewport);
+    syncViewport();
+  }
+
   function scrollBottom() {
     body.scrollTop = body.scrollHeight;
   }

@@ -50,7 +50,9 @@ button { font-family: inherit; cursor: pointer; }
 a, button { -webkit-tap-highlight-color: transparent; }
 
 [id] { scroll-margin-top: 92px; }
-input, select, textarea { font-family: inherit; font-size: 15px; }
+/* 16px+ on form controls prevents iOS Safari auto-zoom on focus,
+   which otherwise zooms and shifts the whole layout while typing. */
+input, select, textarea { font-family: inherit; font-size: 16px; }
 
 ::selection { background: var(--gold); color: var(--ink); }
 
@@ -525,6 +527,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
 .chat-backtop:hover { transform: translateY(-2px); }
 .chat-backtop svg { width: 20px; height: 20px; stroke: #fff; }
 body.chat-open .chat-backtop { opacity: 0; visibility: hidden; }
+/* Keyboard open: the visual viewport shrank — hide the back-to-top so it
+   never floats over form fields while the user types. */
+body.kb-open .chat-backtop { opacity: 0; visibility: hidden; }
 
 /* ---------- AI travel assistant ---------- */
 .chat-launcher {
@@ -543,8 +548,12 @@ body.chat-open .chat-backtop { opacity: 0; visibility: hidden; }
 }
 .chat-panel {
   position: fixed; right: 18px; bottom: 142px; z-index: 97;
-  width: min(382px, calc(100vw - 24px)); height: min(560px, calc(100dvh - 158px));
-  background: rgba(255, 255, 255, 0.92);
+  /* --vvh = visual viewport height (set by JS). Falls back to 100dvh when
+     no keyboard is open, so the panel always fits above it. */
+  width: min(382px, calc(100vw - 24px)); height: min(560px, calc(var(--vvh, 100dvh) - 158px));
+  /* Near-opaque: iOS backdrop-filter can glitch when the keyboard pans the
+     visual viewport — the panel must stay readable on its own. */
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 24px;
@@ -611,7 +620,7 @@ body.chat-open .chat-backtop { opacity: 0; visibility: hidden; }
 }
 .chat-form input {
   flex: 1; min-width: 0; border: 1.5px solid var(--line); border-radius: 999px;
-  padding: 11px 18px; font-size: 14px; background: #fff; color: var(--ink);
+  padding: 11px 18px; font-size: 16px; background: #fff; color: var(--ink);
 }
 .chat-form input:focus { outline: none; border-color: var(--clay); box-shadow: 0 0 0 4px rgba(180, 80, 43, 0.12); }
 .chat-form button {
@@ -677,7 +686,7 @@ body.chat-open .chat-backtop { opacity: 0; visibility: hidden; }
   .chat-launcher { right: 14px; bottom: 14px; width: 56px; height: 56px; }
   .chat-launcher svg { width: 25px; height: 25px; }
   .chat-backtop { right: 20px; bottom: 80px; }
-  .chat-panel { right: 10px; left: 10px; width: auto; bottom: 82px; height: min(520px, calc(100dvh - 98px)); border-radius: 20px; }
+  .chat-panel { right: 10px; left: 10px; width: auto; bottom: 82px; height: min(520px, calc(var(--vvh, 100dvh) - 108px)); border-radius: 20px; }
 }
 
 @media (max-width: 480px) {
