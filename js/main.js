@@ -24,6 +24,7 @@
     menu.classList.remove("open");
     toggle.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
     document.body.style.overflow = "";
   }
   if (toggle && menu) {
@@ -31,6 +32,7 @@
       var open = menu.classList.toggle("open");
       toggle.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("menu-open", open);
       document.body.style.overflow = open ? "hidden" : "";
     });
     menu.addEventListener("click", function (e) {
@@ -291,6 +293,7 @@
   // panel just above the keyboard, and flag the state with body.kb-open.
   if (window.visualViewport) {
     var vv = window.visualViewport;
+    var kbLift = null; // frozen lift for the whole typing session
     var syncViewport = function () {
       var vvH = Math.round(vv.height);
       var kb = Math.max(0, window.innerHeight - (vvH + Math.round(vv.offsetTop)));
@@ -299,9 +302,21 @@
       // panel far above the keyboard, detaching its input row over page content.
       // No phone keyboard is taller than ~45% of the screen, so clamp the lift.
       kb = Math.min(kb, Math.round(window.innerHeight * 0.45));
+      var open = kb > 60;
       document.documentElement.style.setProperty("--vvh", vvH + "px");
-      document.body.classList.toggle("kb-open", kb > 60);
-      if (panel) panel.style.bottom = kb > 0 ? (kb + 10) + "px" : "";
+      document.body.classList.toggle("kb-open", open);
+      if (panel) {
+        if (open) {
+          // Freeze the lift until the keyboard closes: iOS keeps nudging the
+          // visual viewport mid-typing (autofill bar, pan), which used to move
+          // the input row around under the user's fingers.
+          if (kbLift === null) kbLift = kb + 10;
+          panel.style.bottom = kbLift + "px";
+        } else {
+          kbLift = null;
+          panel.style.bottom = "";
+        }
+      }
     };
     vv.addEventListener("resize", syncViewport);
     vv.addEventListener("scroll", syncViewport);
@@ -401,7 +416,11 @@
         showChips(DEFAULT_CHIPS);
       }, 700);
     }
-    setTimeout(function () { input.focus(); }, 250);
+    // Auto-focusing pops the keyboard over the still-animating panel on phones
+    // and breaks the layout while it opens — let touch users tap the field
+    // themselves; keep the convenience autofocus on desktop only.
+    var isTouch = (window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches) || "ontouchstart" in window;
+    if (!isTouch) setTimeout(function () { input.focus(); }, 250);
   }
 
   function closeChat() {

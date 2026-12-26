@@ -144,7 +144,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
   font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.1;
   color: #fff; transition: color 0.3s ease;
 }
-.brand-name span { display: block; font-family: var(--font-body); font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-top: 3px; }
+.brand-name span { display: block; font-family: var(--font-body); font-size: 10px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-top: 3px; white-space: nowrap; }
 .site-header.scrolled .brand-name { color: var(--ink); }
 
 .nav { display: flex; align-items: center; gap: 6px; }
@@ -191,8 +191,25 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
   overflow-y: auto;
 }
 .mobile-menu.open .mobile-menu-panel { transform: translateX(0); }
-.mobile-menu-panel a { padding: 13px 4px; font-weight: 700; font-size: 17px; border-bottom: 1px solid var(--line); }
+.mobile-menu-panel a:not(.btn) {
+  padding: 14px 10px; font-weight: 700; font-size: 17px;
+  border-bottom: 1px solid var(--line); border-radius: 10px;
+  transition: background 0.15s ease;
+}
+.mobile-menu-panel a:not(.btn):active { background: rgba(201, 162, 39, 0.14); }
 .mobile-menu-panel .btn { margin-top: 18px; }
+/* The drawer used to bury the header (header z-index 90 vs menu 92, and the
+   toggle's own z-index is trapped inside the header's stacking context): the
+   close button was invisible and untappable. Lift the header above the scrim
+   and give it the readable paper look so brand + close X stay crisp on top. */
+body.menu-open .site-header { z-index: 96; background: var(--paper); border-bottom-color: var(--line); }
+body.menu-open .brand-name { color: var(--ink); }
+body.menu-open .nav-toggle { border-color: var(--line); }
+body.menu-open .nav-toggle span,
+body.menu-open .nav-toggle span::before,
+body.menu-open .nav-toggle span::after { background: var(--ink); }
+/* the floating chat button poked through the open menu — hide it for a clean modal state */
+body.menu-open .chat-launcher { opacity: 0; visibility: hidden; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -724,6 +741,9 @@ body.kb-open .chat-backtop { opacity: 0; visibility: hidden; }
 
 @media (max-width: 480px) {
   .trustbar-inner { grid-template-columns: 1fr; gap: 14px; padding: 20px 0; }
+  /* the letter-spaced tagline cannot fit next to the menu button on small
+     phones — it wrapped mid-phrase, so drop it and keep the brand one line */
+  .brand-name span { display: none; }
   .tr-caption { left: 12px; bottom: 12px; max-width: calc(100% - 24px); }
   .tr-caption small { display: none; }
   .hero-stats { gap: 18px; }
