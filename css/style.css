@@ -748,7 +748,13 @@ body.kb-open .chat-backtop { opacity: 0; visibility: hidden; }
 }
 
 @media (max-width: 480px) {
-  .trustbar-inner { grid-template-columns: 1fr; gap: 14px; padding: 20px 0; }
+  /* single-column trust bar on small phones: stack each item vertically
+     (icon on top, text centered) — the icon-left rows hugged the left edge
+     and looked off-balance on a phone */
+  .trustbar-inner { grid-template-columns: 1fr; gap: 18px; padding: 26px 0; }
+  .trustbar-item { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .trustbar-item b { font-size: 15px; }
+  .trustbar-item small { font-size: 12.5px; line-height: 1.45; }
   /* the letter-spaced tagline cannot fit next to the menu button on small
      phones — it wrapped mid-phrase, so drop it and keep the brand one line */
   .brand-name span { display: none; }
