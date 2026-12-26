@@ -715,6 +715,11 @@ body.kb-open .chat-backtop { opacity: 0; visibility: hidden; }
   .about-visual { max-width: 480px; margin: 0 auto; }
   .cta-band { flex-direction: column; align-items: flex-start; padding: 46px 34px; }
   .trustbar-inner { grid-template-columns: repeat(2, 1fr); }
+  /* phone previews and large phones can report widths above 480px, so the
+     centered vertical stack applies to the whole mobile range: icon on top,
+     title + description centered under it (row layout is desktop-only) */
+  .trustbar-item { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .trustbar-item b { font-size: 15px; }
 }
 
 @media (max-width: 640px) {
@@ -748,12 +753,9 @@ body.kb-open .chat-backtop { opacity: 0; visibility: hidden; }
 }
 
 @media (max-width: 480px) {
-  /* single-column trust bar on small phones: stack each item vertically
-     (icon on top, text centered) — the icon-left rows hugged the left edge
-     and looked off-balance on a phone */
+  /* small phones: trust bar collapses to one centered column (the vertical
+     stack + centering of the items themselves comes from the ≤900 block) */
   .trustbar-inner { grid-template-columns: 1fr; gap: 18px; padding: 26px 0; }
-  .trustbar-item { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-  .trustbar-item b { font-size: 15px; }
   .trustbar-item small { font-size: 12.5px; line-height: 1.45; }
   /* the letter-spaced tagline cannot fit next to the menu button on small
      phones — it wrapped mid-phrase, so drop it and keep the brand one line */
