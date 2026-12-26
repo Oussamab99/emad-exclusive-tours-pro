@@ -192,7 +192,7 @@
     },
     {
       k: ["driver", "chauffeur"],
-      a: "Our private drivers are professional, English-speaking and available half-day or full-day — perfect for city days, valley trips or long routes across Morocco.",
+      a: "Our private drivers are professional and available half-day or full-day — perfect for city days, valley trips or long routes across Morocco.",
       wa: "I'd like to book a private driver."
     },
     {
@@ -227,11 +227,11 @@
     },
     {
       k: ["contact", "phone", "number", "email", "whatsapp", "call"],
-      a: "Reach us any time on WhatsApp or by phone at +212 624-230915, or email Abdelilahhamham956@gmail.com — we answer in minutes."
+      a: "Reach us any time on WhatsApp or by phone at +212 624-230915, or email imadhabiballah06@gmail.com — we answer in minutes."
     },
     {
       k: ["language", "speak", "english", "french", "francais", "spanish", "arabic"],
-      a: "We speak English, Français, العربية and Español — and our drivers are experienced, professional and English-speaking."
+      a: "Just message us on WhatsApp — we reply within minutes, day or night, whatever the question."
     },
     {
       k: ["payment", "pay", "cash", "card", "credit", "deposit"],
