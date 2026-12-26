@@ -168,16 +168,24 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.
   background: transparent; position: relative; z-index: 95;
 }
 .site-header.scrolled .nav-toggle { border-color: var(--line); }
+/* Hamburger → X morph. Everything is anchored to the 50% centerlines of the
+   button (no fixed px offsets like top:22/left:12, which sat 1px off-center
+   inside the bordered box), and the open state animates with transforms only:
+   animating `top` too produced a messy in-between on mobile Safari. */
 .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
-  content: ""; position: absolute; left: 12px; width: 22px; height: 2px; background: #fff; transition: all 0.25s ease;
+  content: ""; position: absolute; left: 50%; width: 22px; height: 2px;
+  margin-left: -11px; background: #fff; border-radius: 1px;
+  transition: transform 0.25s ease, background 0.25s ease, opacity 0.2s ease;
 }
 .site-header.scrolled .nav-toggle span, .site-header.scrolled .nav-toggle span::before, .site-header.scrolled .nav-toggle span::after { background: var(--ink); }
-.nav-toggle span { top: 22px; }
-.nav-toggle span::before { top: -7px; }
-.nav-toggle span::after { top: 7px; }
+.nav-toggle span { top: 50%; margin-top: -1px; }
+.nav-toggle span::before { top: 50%; margin-top: -8px; }
+.nav-toggle span::after { top: 50%; margin-top: 6px; }
+/* fade the middle bar by background only — opacity would also hide the
+   ::before/::after pseudo-elements, which render the X arms */
 .nav-toggle.open span { background: transparent !important; }
-.nav-toggle.open span::before { top: 0; transform: rotate(45deg); background: var(--ink) !important; }
-.nav-toggle.open span::after { top: 0; transform: rotate(-45deg); background: var(--ink) !important; }
+.nav-toggle.open span::before { transform: translateY(7px) rotate(45deg); background: var(--ink) !important; }
+.nav-toggle.open span::after { transform: translateY(-7px) rotate(-45deg); background: var(--ink) !important; }
 
 .mobile-menu {
   position: fixed; inset: 0; background: rgba(26, 19, 13, 0.55); backdrop-filter: blur(4px);
