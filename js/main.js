@@ -271,7 +271,7 @@
   var DEFAULT_CHIPS = ["Agafay Desert price", "Sahara trips", "Airport transfer", "Prices", "Plan a custom tour"];
   var FALLBACKS = [
     "I'm not sure about that one — but the team knows every trip in detail and answers within minutes on WhatsApp.",
-    "I couldn't find that in my notes. The fastest answer comes straight from Abdelilah on WhatsApp — day or night."
+    "I couldn't find that in my notes. The fastest answer comes straight from Emad on WhatsApp — day or night."
   ];
 
   var launcher = document.getElementById("chatLauncher");
